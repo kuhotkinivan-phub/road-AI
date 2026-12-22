@@ -425,30 +425,11 @@ analyzeButton.addEventListener("click", async function () {
         "ROAD AI анализирует территорию...";
 
     try {
-        const response = await fetch(
-            "http://127.0.0.1:8000/analyze",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    latitude: Number(latitude),
-                    longitude: Number(longitude),
-                    bounds: analysisBounds
-                })
-            }
+        const data = await window.pywebview.api.analyze(
+            Number(latitude),
+            Number(longitude),
+            analysisBounds
         );
-
-        if (!response.ok) {
-            const errorData = await response.json();
-
-            throw new Error(
-                errorData.detail || "Ошибка сервера: " + response.status
-            );
-        }
-
-        const data = await response.json();
 
         predictionData = data.prediction;
         predictionBounds = data.bounds;
@@ -458,12 +439,12 @@ analyzeButton.addEventListener("click", async function () {
         // =========================
 
         scoreElement.textContent =
-            data.score.toFixed(2) + "%";
+            data.suitability.toFixed(2) + "%";
 
-        if (data.score >= 70) {
+        if (data.suitability >= 70) {
             resultStatus.textContent =
                 "🟢 Высокая пригодность";
-        } else if (data.score >= 30) {
+        } else if (data.suitability >= 30) {
             resultStatus.textContent =
                 "🟡 Средняя пригодность";
         } else {
@@ -476,13 +457,13 @@ analyzeButton.addEventListener("click", async function () {
         // =========================
 
         slopeValue.textContent =
-            data.slope.toFixed(2) + "°";
+            data.mean_slope.toFixed(2) + "°";
 
         waterValue.textContent =
-            data.water.toFixed(2) + "%";
+            data.water_percent.toFixed(2) + "%";
 
         builtValue.textContent =
-            data.built.toFixed(2) + "%";
+            data.built_percent.toFixed(2) + "%";
 
         // =========================
         // ОБЪЯСНЕНИЕ

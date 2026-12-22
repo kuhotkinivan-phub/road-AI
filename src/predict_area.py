@@ -192,6 +192,21 @@ def predict_area(latitude, longitude, bounds=None):
 
     print("=" * 50)
 
+    return {
+        "suitability": float(good_percent),
+        "bad_percent": float(bad_percent),
+        "medium_percent": float(medium_percent),
+        "good_percent": float(good_percent),
+        "mean_slope": float(mean_slope),
+        "max_slope": float(max_slope),
+        "water_percent": float(water_percent),
+        "built_percent": float(built_percent),
+        "explanation": explanation,
+        "final_text": final_text,
+        "prediction": prediction.tolist(),
+        "bounds": bounds,
+    }
+
 
 if __name__ == "__main__":
 
