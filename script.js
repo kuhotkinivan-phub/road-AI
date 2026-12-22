@@ -426,7 +426,7 @@ analyzeButton.addEventListener("click", async function () {
 
     try {
         const response = await fetch(
-            "http://127.0.0.1:8000/analyze",
+            "https://road-ai-1w1l.onrender.com/analyze",
             {
                 method: "POST",
                 headers: {
