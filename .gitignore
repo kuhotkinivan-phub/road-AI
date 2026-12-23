@@ -10,3 +10,5 @@ models/
 
 .ipynb_checkpoints/
 .vscode/
+build/
+dist/
