@@ -36,17 +36,10 @@ body {
     width: 40px;
     height: 40px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: #22c55e;
-    color: #06100a;
-
+    object-fit: cover;
     border-radius: 10px;
 
-    font-size: 21px;
-    font-weight: bold;
+    display: block;
 }
 
 .logo-title {

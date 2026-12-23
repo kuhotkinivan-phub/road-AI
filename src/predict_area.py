@@ -1,3 +1,6 @@
+import sys
+from pathlib import Path
+
 import torch
 import numpy as np
 
@@ -5,7 +8,13 @@ from unet_classes import UNetClasses
 from prepare_area import prepare_area
 
 
-MODEL_FILE = "models/unet_classes_split.pth"
+if getattr(sys, "frozen", False):
+    BASE_DIR = Path(sys._MEIPASS)
+else:
+    BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+MODEL_FILE = BASE_DIR / "models" / "unet_classes_split.pth"
 
 
 def predict_area(latitude, longitude, bounds=None):

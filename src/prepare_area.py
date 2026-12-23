@@ -1,13 +1,28 @@
+import sys
+from pathlib import Path
+
 import numpy as np
 import rasterio
 from rasterio.warp import reproject, Resampling, transform_bounds
 
 
-SRTM_FILE = "data/raw/srtm/N55E037.hgt"
-WATER_FILE = "data/raw/srtm/water_extent_moscow.tif"
+if getattr(sys, "frozen", False):
+    BASE_DIR = Path(sys._MEIPASS)
+else:
+    BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+SRTM_FILE = BASE_DIR / "data" / "raw" / "srtm" / "N55E037.hgt"
+
+WATER_FILE = BASE_DIR / "data" / "raw" / "srtm" / "water_extent_moscow.tif"
+
 BUILT_FILE = (
-    "data/raw/srtm/built/"
-    "GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100_V1_0_R3_C21.tif"
+    BASE_DIR
+    / "data"
+    / "raw"
+    / "srtm"
+    / "built"
+    / "GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100_V1_0_R3_C21.tif"
 )
 
 
